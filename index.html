@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset = "UTF-8">
+        <title>Etch a Sketch –sketchPad</title>
+        <link href="styles.css" rel="stylesheet">
+    </head>
+    <body>
+        <div class = "header">
+        <h1>Etch-a-Sketch-typeShii</h1>
+        
+        </div>
+        <div class = "container"></div>
+
+        <script>
+            container = document.querySelector(".container");
+            let nums = 256;
+            let header = document.querySelector(".header");
+
+            let button = document.createElement("button");
+            header.appendChild(button);
+            button.textContent = ("RESET");
+            let num = 100;
+            
+            
+
+            function makeDiv(divNum){
+                for(let i = 0; i < divNum; i++){
+                    let newDiv = document.createElement("div");
+                    container.appendChild(newDiv);   
+                    newDiv.addEventListener("mouseover", function(){
+                        let random = Math.random() * 360;
+            let randomColor = `hsl(${random}, 100%, 50%)`;
+                        newDiv.style.background = randomColor;
+                    });
+                    newDiv.addEventListener("mouseout", function(){
+                        newDiv.style.background = `white`
+                    });
+                }
+                 button.addEventListener("click", function (){
+               let input = prompt("How may pixels do you want ?")
+               container.removeChild(newDiv);
+            });
+            }
+            makeDiv(nums);
+
+           
+
+           
+        </script>
+        
+    </body>
+    
+</html>
